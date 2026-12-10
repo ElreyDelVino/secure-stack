@@ -7,14 +7,12 @@ set -euo pipefail
 DIR=/etc/ssl/secure-stack
 mkdir -p $DIR
 chmod 755 $DIR
-
 # 1. Autoridad de certificación propia (válida 5 años)
 if [ ! -f $DIR/ca-secure-stack.key ]; then
     openssl req -x509 -newkey rsa:4096 -sha256 -days 1825 -nodes \
         -keyout $DIR/ca-secure-stack.key -out $DIR/ca-secure-stack.crt \
         -subj "/C=ES/O=Secure Stack/CN=Secure Stack CA"
 fi
-
 # crea la clave y el certificado de un dominio
 crear_certificado() {
     local NOMBRE=$1     
